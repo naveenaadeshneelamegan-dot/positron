@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "positron"
+version = "2.5.0"
+description = "Positron V2.5 - Local-first Windows AI digital secretary"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PyQt6>=6.6.0",
+    "psutil>=5.9.0",
+    "pywin32>=306; sys_platform == 'win32'",
+    "keyboard>=0.13.5",
+    "numpy>=1.26.0",
+    "sounddevice>=0.4.6",
+    "soundfile>=0.12.1",
+    "faster-whisper>=1.0.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.6.0",
+    "PyYAML>=6.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+]
+agent = [
+    "langgraph>=0.2.0",
+]
+
+[project.scripts]
+positron = "positron.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["positron*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "windows: tests requiring Windows OS features",
+    "ollama_live: tests requiring a running local Ollama instance with qwen3:8b",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

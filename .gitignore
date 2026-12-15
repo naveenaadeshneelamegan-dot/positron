@@ -1,0 +1,39 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Local config & secrets
+.env
+config.local.yaml
+*.key
+*.pem
+
+# Logs, temporary audio, databases, model weights, and benchmark outputs
+logs/
+*.log
+*.wav
+*.mp3
+*.tmp
+*.sqlite
+*.db
+*.gguf
+*.bin
+*.onnx
+benchmark_report.json
+benchmark_report.txt
+preflight_report.json
+
+# IDE
+.vscode/
+.idea/
